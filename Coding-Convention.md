@@ -44,13 +44,10 @@ class Post
 ### 2. General
 
 - 最終行は空行、終了タグ`?>`は書かない
-- 1行あたりだいたい120文字程度に収まるようにする
-  - 80文字を超えるときは複数行に分けたほうが良い
+- 1行あたりだいたい120文字程度に収まるようにする。80文字を超えるときは複数行に分けたほうが良い
 - 行末がスペースにならないようにする
-- インデントはスペース4文字
-  - `\t`は使わない
-- 予約語（[keywords](https://www.php.net/manual/en/reserved.keywords.php)、[types](https://www.php.net/manual/en/reserved.other-reserved-words.php)）は小文字で書く
-  - `integer`は`int`、`boolean`は`bool`を使う
+- インデントはスペース4文字。`\t`は使わない
+- 予約語（[keywords](https://www.php.net/manual/en/reserved.keywords.php)、[types](https://www.php.net/manual/en/reserved.other-reserved-words.php)）は小文字で書く。`integer`は`int`、`boolean`は`bool`を使う
 
 ### 3. Declare Statements, Namespace, and Import Statements
 
@@ -64,8 +61,8 @@ class Post
  * File-level docblock
  */
 
-//declare(ticks=1);
-//declare(encoding='ISO-8859-1');
+//declare(ticks=1);// 使わなくていいコードを書く
+//declare(encoding='ISO-8859-1');// 文字コードをファイルごとに設定することはないはず
 //declare(strict_type=1);// PHP側からは利用せずエディタ側で指摘する
 
 namespace Path\To\Directory;
@@ -85,3 +82,13 @@ use const Some\Constant\CONSTANT_A;
 */
 (single blank line)
 ```
+
+- `declare()`は使わない
+  - `tick`: 任意の箇所に任意の処理が挟まれるので副作用を捉えにくい。別の実装方法を探すべき
+  - `encode`: ファイルごとにエンコードを分ける機会は無いはず
+  - `strict_type`: 書き忘れるよりはIDEに任せたい
+- (use ~) asは極力使わない
+  - ファイルごとに別の名前をつけると読み手の誤解を招く
+  - 2つのクラス名がかぶってしまった場合は避けられないので、`Module1ClassA`&`Module2ClassA`のようにすべきか
+- `use Path\To\{ClassA, ClassB}`のような書き方は使わない
+  - `use`されている外部のオブジェクトの数が凝集度を測る目安になる。1行1つでわかりやすくしておきたい
