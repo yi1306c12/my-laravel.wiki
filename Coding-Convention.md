@@ -13,7 +13,7 @@
 
 - 名前空間名はディレクトリ名と一致するように書く
   - `app/models/Post.php`なら`App\Models`
-- クラス名はStudlyCapsで書く
+- クラス名はPascalCaseで書く
 
 ### 4. Class Constants, Properties, and Method
 
