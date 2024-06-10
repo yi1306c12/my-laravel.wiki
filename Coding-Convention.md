@@ -1,7 +1,29 @@
+# 全体
+
+- `,`で区切る記述を複数行に分けるときは、最終行にも`,`をつける
+  - 後ろに付け足す際、差分管理が見やすくなる
+```php
+class ClassName implements
+    InterfaceA,
+    InterfaceB,
+{
+    public function functionA(
+        int $a,
+        string $b,
+    ): void {
+        $c = [
+            1,
+            2,
+        ];
+    }
+```
+
+
 # PSR関連
 
 [PHP Standard Recommendations](https://www.php-fig.org/psr/)(PSR)で定められている規約を更に限定する。
 このページだけを読んでも実践できるように、PSRと同じ部分も一部記述する。
+プログラム中でコメントアウトしている行は、PHPやPSRは想定しているが本規約では制限する書き方。
 
 ## PSR-1: Basic Coding Standard
 
@@ -25,6 +47,7 @@
 
 ```php
 <?php
+
 namespace App\Models
 
 class Post
@@ -52,7 +75,6 @@ class Post
 ### 3. Declare Statements, Namespace, and Import Statements
 
 下記の順に書く。
-コメントアウトした行は、PHPやPSRは想定しているが本規約では制限する書き方。
 
 ```php
 <?php
@@ -61,18 +83,19 @@ class Post
  * File-level docblock
  */
 
-//declare(ticks=1);// 使わなくていいコードを書く
-//declare(encoding='ISO-8859-1');// 文字コードをファイルごとに設定することはないはず
-//declare(strict_type=1);// PHP側からは利用せずエディタ側で指摘する
+//declare(ticks=1);
+//declare(encoding='ISO-8859-1');
+//declare(strict_type=1);
 
 namespace Path\To\Directory;
 
 use Some\Class\ClassA;
-//use Some\Class\ClassB as B;// asは極力使わない
-//use Some\Class\{ClassD, ClassE);// 複数行に分ける
+use Some\Class\ClassB;
+//use Some\Class\ClassA as A;
+//use Some\Class\{ClassA, ClassB);
 
 use function Some\Function\functionA;
-//use function Some\Function\{functionB, functionC}// 複数行に分ける
+//use function Some\Function\{functionB, functionC} // 複数行に分ける
 
 use const Some\Constant\CONSTANT_A;
 //use const Some\Constant\{CONSTANT_B, CONSTANT_C, CONSTANT_D};// 複数行に分ける
@@ -83,12 +106,67 @@ use const Some\Constant\CONSTANT_A;
 (single blank line)
 ```
 
-- `declare()`は使わない
+- **`declare()`は使わない**
   - `tick`: 任意の箇所に任意の処理が挟まれるので副作用を捉えにくい。別の実装方法を探すべき
   - `encode`: ファイルごとにエンコードを分ける機会は無いはず
   - `strict_type`: 書き忘れるよりはIDEに任せたい
-- (use ~) asは極力使わない
+- `use`の並び順は`Class`、`function`、`const`それぞれでアルファベット順
+- **ファイル外から呼ぶオブジェクトは必ず`use`する**、使用時に`Path\To\ClassA`として書かない
+  - `use`されている数が凝集度を測る目安になる
+- (`use` ~ )`as`は**極力使わない**
   - ファイルごとに別の名前をつけると読み手の誤解を招く
-  - 2つのクラス名がかぶってしまった場合は避けられないので、`Module1ClassA`&`Module2ClassA`のようにすべきか
-- `use Path\To\{ClassA, ClassB}`のような書き方は使わない
-  - `use`されている外部のオブジェクトの数が凝集度を測る目安になる。1行1つでわかりやすくしておきたい
+  - 2つのクラス名がかぶってしまった場合は避けられないので、`Module1ClassA`&`Module2ClassA`のようにする
+- `use Path\To\{ClassA, ClassB}`は**複数行に分ける**
+  - `use`されている数が凝集度を測る目安になる。1行1つでわかりやすくしておきたい
+
+### 4. Classes, Properties, and Methods
+
+```php
+<?php
+
+namespace Path\To\Directory;
+
+use Path\To\OtherDirectory\ParentClass;
+use Path\To\Interfaces\InterfaceA;
+use Path\To\Interfaces\InterfaceB;
+use Path\To\Traits\TraitA;
+
+class ClassName extends ParentClass implements InterfaceA, InterfaceB
+{
+    use TraitA;
+
+    private int $property;
+    public readonly string $readonlyProperty;
+
+    /**
+     * Method-level docstring
+     */
+    public function $methodA(int $arg1, string &$arg2, array $arg3 = []): void
+    {
+        // ...
+    }
+
+    /**
+     * Method-level docstring
+     */
+    public function $methodB(
+        int $arg1,
+        string &$arg2,
+        array $arg3 = [],
+    ): void {
+        // ...
+    }
+}
+```
+
+- トレイト、プロパティ、メソッドの順に書く
+- プロパティは以下の順に書く
+  - `public`|`protected`|`private`
+  - `static`|`readonly`
+  - 型
+  - 変数名
+- 関数・メソッドは以下の順に書く
+  - `abstract`
+  - デフォルト値なし引数
+  - デフォルト値あり引数
+  - 戻り値の型
