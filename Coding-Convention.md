@@ -135,6 +135,8 @@ class ClassName extends ParentClass implements InterfaceA, InterfaceB
 {
     use TraitA;
 
+    const private CONSTANT = 1;
+
     private int $property;
     public readonly string $readonlyProperty;
 
@@ -157,16 +159,44 @@ class ClassName extends ParentClass implements InterfaceA, InterfaceB
         // ...
     }
 }
+
+
+$test2
 ```
 
-- トレイト、プロパティ、メソッドの順に書く
-- プロパティは以下の順に書く
+- トレイト、定数、プロパティ、メソッドの順に書く
+- 必ず`public`|`protected`|`private`を指定する
+- 定数の接頭辞は以下の順に書く
+  - `final`
+  - `public`|`protected`|`private`
+- プロパティの接頭辞は以下の順に書く
+  - `abstract`|`final` 
   - `public`|`protected`|`private`
   - `static`|`readonly`
   - 型
   - 変数名
-- 関数・メソッドは以下の順に書く
-  - `abstract`
-  - デフォルト値なし引数
-  - デフォルト値あり引数
-  - 戻り値の型
+- メソッドの接頭辞は以下の順に書く
+  - `abstract`|`final` 
+  - `public`|`protected`|`private`
+  - `static`
+- **必ず引数・返り値の型を明示する**
+- メソッド名と括弧の間は空けない
+- コードブロックの開始を示す括弧は
+  - メソッドの宣言が1行の場合は次の行に書く
+  - メソッドの宣言が複数行の場合は*返り値の宣言を挟んで*同じ行に書く
+
+```php
+$test1 = function(int $arg1, string $arg2, array $arg3): void { return; )
+$test1(1, 'test', [
+    'a',
+    'b',
+]);
+
+$test2 = function(callable $function): void { return; )
+$test2(function (int $arg1) use ($test1) {
+    return;
+});
+```
+- 関数やメソッドを呼び出すとき、
+  - 引数に直接リストを書く場合は中身を次の行に書き、1行につき1要素を書いていく
+  - 引数に直接無名関数を書く場合は、処理の中身を次の行以降に書く
