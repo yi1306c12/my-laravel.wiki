@@ -294,3 +294,82 @@ try {
 
 ```
 
+### 6. Operators
+
+```php
+<?php
+
+// Unary operators
+$i++;
+++$i;
++$i;
+-$i;
+!$a;
+~$a;
+@$expr;
+(int) $value;
+
+// Binary operators
+$a === $b;
+$s1 . $s2;
+$a ?? $b;
+
+// Ternary operators
+$foo ? $bar : $baz;
+
+```
+
+### 7. Closures
+
+- **以下の3通りの書き方に限定する**
+- 引数・返り値の型は**必ず設定する**
+
+```php
+<?php
+
+$closure = function (int $arg1, string $arg2): bool {
+    // body
+};
+
+$closure = function (int $arg1, string $arg2) use ($var1, $var2): bool {
+    // body
+};
+
+$closure = function (
+    int $arg1,
+    string $arg2,
+) use (
+    $var1,
+    $var2,
+): bool {
+    // body
+};
+
+```
+
+### 8. Anonymous Classes
+
+- 基本的な事項は4. Classes, Properties, and Methodsに従う
+- クラスの内容を開始する括弧は
+  - implementsまでを一行で書く場合は同じ行に書く
+  - implementsを複数行で書く場合は次の行に書く
+
+```php
+<?php
+
+// Brace on the same line
+$instance = new class extends Foo implements HandleableInterface {
+    // Class content
+};
+
+// Brace on the next line
+$instance = new class extends Foo implements
+    ArrayAccess,
+    Countable,
+    Serializable,
+{
+    // Class content
+};
+
+```
+
