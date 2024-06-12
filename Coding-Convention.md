@@ -160,8 +160,6 @@ class ClassName extends ParentClass implements InterfaceA, InterfaceB
     }
 }
 
-
-$test2
 ```
 
 - トレイト、定数、プロパティ、メソッドの順に書く
@@ -186,6 +184,8 @@ $test2
   - メソッドの宣言が複数行の場合は*返り値の宣言を挟んで*同じ行に書く
 
 ```php
+<?php
+
 $test1 = function(int $arg1, string $arg2, array $arg3): void { return; )
 $test1(1, 'test', [
     'a',
@@ -196,7 +196,101 @@ $test2 = function(callable $function): void { return; )
 $test2(function (int $arg1) use ($test1) {
     return;
 });
+
 ```
+
 - 関数やメソッドを呼び出すとき、
   - 引数に直接リストを書く場合は中身を次の行に書き、1行につき1要素を書いていく
   - 引数に直接無名関数を書く場合は、処理の中身を次の行以降に書く
+
+### 5. Control Structures
+
+```php
+<?php
+
+if ($expr1) {
+    // if body
+} else if ($expr2) {
+    // elseif body
+} else {
+    // else body
+}
+
+```
+
+- **条件を表す括弧の中身が複数行になるような書き方はしない**
+
+```php
+<?php
+
+switch ($expr) {
+    case 0:
+        echo 'First case';
+        break;
+    case 1:
+        echo 'Second case';
+        // no break
+    case 2:
+    case 3:
+    case 4:
+        echo 'Third case';
+        return;
+    default:
+        echo 'Default case';
+        break;
+}
+
+```
+
+- 処理のあるケースに`break`などを入れない場合は、次の`case`との間に`// no break`を挟む
+- **条件を表す括弧の中身が複数行になるような書き方はしない**
+
+```php
+<?php
+
+while ($expr) {
+    // structure body
+}
+
+```
+
+- **`do while`は使用しない**
+  - 有効に使える場面はあまりない
+- **条件を表す括弧の中身が複数行になるような書き方はしない**
+
+```php
+<?php
+
+for ($i = 0; $i < 10; $i++) {
+    // for body
+}
+
+for (
+    $i = 0;
+    $i < 10;
+    $i++
+) {
+    // for body
+}
+
+foreach ($iterable as $key => $value) {
+    // foreach body
+}
+
+```
+
+```php
+<?php
+
+try {
+    // try body
+} catch (FirstThrowableType $e) {
+    // catch body
+} catch (OtherThrowableType | AnotherThrowableType $e) {
+    // catch body
+} finally {
+    // finally body
+}
+
+```
+
