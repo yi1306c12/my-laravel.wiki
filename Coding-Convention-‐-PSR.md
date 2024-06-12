@@ -1,43 +1,20 @@
-# 全体
-
-- `,`で区切る記述を複数行に分けるときは、最終行にも`,`をつける
-  - 後ろに付け足す際、差分管理が見やすくなる
-```php
-class ClassName implements
-    InterfaceA,
-    InterfaceB,
-{
-    public function functionA(
-        int $a,
-        string $b,
-    ): void {
-        $c = [
-            1,
-            2,
-        ];
-    }
-```
-
-
-# PSR関連
-
 [PHP Standard Recommendations](https://www.php-fig.org/psr/)(PSR)で定められている規約を更に限定する。
 このページだけを読んでも実践できるように、PSRと同じ部分も一部記述する。
 プログラム中でコメントアウトしている行は、PHPやPSRは想定しているが本規約では制限する書き方。
 
-## PSR-1: Basic Coding Standard
+# PSR-1: Basic Coding Standard
 
-### 2. Files
+## 2. Files
 
 - PHPファイルは`<?php`から開始する
 
-### 3. Namespace and Class Names
+## 3. Namespace and Class Names
 
 - 名前空間名はディレクトリ名と一致するように書く
   - `app/models/Post.php`なら`App\Models`
 - クラス名はPascalCaseで書く
 
-### 4. Class Constants, Properties, and Method
+## 4. Class Constants, Properties, and Method
 
 |種類|書き方|
 |---|---|
@@ -62,9 +39,9 @@ class Post
 }
 ```
 
-## PSR-12
+# PSR-12
 
-### 2. General
+## 2. General
 
 - 最終行は空行、終了タグ`?>`は書かない
 - 1行あたりだいたい120文字程度に収まるようにする。80文字を超えるときは複数行に分けたほうが良い
@@ -72,7 +49,7 @@ class Post
 - インデントはスペース4文字。`\t`は使わない
 - 予約語（[keywords](https://www.php.net/manual/en/reserved.keywords.php)、[types](https://www.php.net/manual/en/reserved.other-reserved-words.php)）は小文字で書く。`integer`は`int`、`boolean`は`bool`を使う
 
-### 3. Declare Statements, Namespace, and Import Statements
+## 3. Declare Statements, Namespace, and Import Statements
 
 下記の順に書く。
 
@@ -119,7 +96,7 @@ use const Some\Constant\CONSTANT_A;
 - `use Path\To\{ClassA, ClassB}`は**複数行に分ける**
   - `use`されている数が凝集度を測る目安になる。1行1つでわかりやすくしておきたい
 
-### 4. Classes, Properties, and Methods
+## 4. Classes, Properties, and Methods
 
 ```php
 <?php
@@ -203,7 +180,7 @@ $test2(function (int $arg1) use ($test1) {
   - 引数に直接リストを書く場合は中身を次の行に書き、1行につき1要素を書いていく
   - 引数に直接無名関数を書く場合は、処理の中身を次の行以降に書く
 
-### 5. Control Structures
+## 5. Control Structures
 
 ```php
 <?php
@@ -294,7 +271,7 @@ try {
 
 ```
 
-### 6. Operators
+## 6. Operators
 
 ```php
 <?php
@@ -319,7 +296,7 @@ $foo ? $bar : $baz;
 
 ```
 
-### 7. Closures
+## 7. Closures
 
 - **以下の3通りの書き方に限定する**
 - 引数・返り値の型は**必ず設定する**
@@ -347,7 +324,7 @@ $closure = function (
 
 ```
 
-### 8. Anonymous Classes
+## 8. Anonymous Classes
 
 - 基本的な事項は4. Classes, Properties, and Methodsに従う
 - クラスの内容を開始する括弧は
