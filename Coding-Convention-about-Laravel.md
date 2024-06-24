@@ -31,7 +31,7 @@ use Illuminate\Database\Eloquent\Factries\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use ...
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -39,8 +39,8 @@ use ...
  * @property PostCategory $category 記事カテゴリ
  * @property-read Collection<Comment> $comments 記事へのコメント
  * @property-read User $user 投稿者
- * @property \Illuminate\Support\Carbon|null $created_at 作成日時
- * @property \Illuminate\Support\Carbon|null $updated_at 更新日時
+ * @property Carbon|null $created_at 作成日時
+ * @property Carbon|null $updated_at 更新日時
  */
 class Post extends Model
 {
@@ -59,7 +59,7 @@ class Post extends Model
     return $this->hasMany(Comment::class);
   }
 
-  public function belongsTo(): BelongsTo
+  public function user(): BelongsTo
   {
     return $this->belongsTo(User::class);
   }
