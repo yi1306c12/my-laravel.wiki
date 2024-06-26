@@ -22,4 +22,5 @@ class ClassName implements
             2,
         ];
     }
+}
 ```
