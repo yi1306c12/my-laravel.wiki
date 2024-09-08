@@ -14,5 +14,6 @@
    - .envファイルが必須なので
 1. `docker compose exec app php artisan key:generate`
    - $APP_KEYが必須なので
+1. `docker compose exec app php artisan migrate:fresh`
 1. `chown www-data:www-data ./storage/ -R`
    - laravel.logなどを生成できるように
