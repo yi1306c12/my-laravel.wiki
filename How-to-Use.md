@@ -1,7 +1,6 @@
 # リモートリポジトリの作成
 
 1. [my-laravel](https://github.com/yi1306c12/my-laravel)をフォーク、名前をつける
-   - 今回は`hoge`とする
 
 # laravelの設定
 
