@@ -1,6 +1,11 @@
-# リモートリポジトリの作成
+# 基本的な設定
 
-1. [my-laravel](https://github.com/yi1306c12/my-laravel)をフォーク、名前をつける
+1. 空のリポジトリmy-appを作成
+2. my-laravelでremoteにmy-appを追加
+   - `git remote add my-app git@github.com:owner/my-app`
+3. my-appにmy-laravelを転記
+   - `git push -u my-app 11.x`
+4. my-appをローカルにクローン
 
 # laravelの設定
 
